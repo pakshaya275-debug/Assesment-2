@@ -1,25 +1,31 @@
+# flight.py
+
 flights = [
-    {"flight": "F101", "seats": 180, "booked": 150},
-    {"flight": "F102", "seats": 200, "booked": 200},
-    {"flight": "F103", "seats": 150, "booked": 120}
+    {"flight": "F101", "departure": "10:00", "delay": 45},
+    {"flight": "F102", "departure": "09:30", "delay": 120},
+    {"flight": "F103", "departure": "11:15", "delay": 30}
 ]
 
-# Calculate available seats
-for f in flights:
-    f["available"] = f["seats"] - f["booked"]
+# Flights delayed more than 60 minutes
+delayed = [f for f in flights if f["delay"] > 60]
 
-# Fully booked flights
-full = [f["flight"] for f in flights if f["booked"] == f["seats"]]
+# Longest delay
+longest = max(flights, key=lambda x: x["delay"])
 
-# Flight with maximum bookings
-highest = max(flights, key=lambda x: x["booked"])
+# Average delay
+avg_delay = sum(f["delay"] for f in flights) / len(flights)
 
-print("Fully Booked Flights:")
-for f in full:
-    print(f)
+# Sort by departure time
+sorted_flights = sorted(flights, key=lambda x: x["departure"])
 
-print("\nHighest Booking Flight:", highest["flight"])
+print("Flights Delayed More Than 60 Minutes:")
+for f in delayed:
+    print(f["flight"])
 
-print("\nFlight Summary:")
-for f in flights:
-    print(f["flight"], "Available Seats:", f["available"])
+print("\nFlight with Longest Delay:", longest["flight"])
+
+print("\nAverage Delay:", avg_delay)
+
+print("\nFlights Sorted by Departure Time:")
+for f in sorted_flights:
+    print(f["flight"], f["departure"], "Delay:", f["delay"])
