@@ -1,46 +1,22 @@
-houses = []
-
-n = int(input("Enter number of houses: "))
-
-for i in range(n):
-    print(f"\nEnter details for house {i+1}")
-    house_no = input("House Number: ")
-    units = int(input("Units Consumed: "))
-    solar = int(input("Solar Generation: "))
-
-    houses.append({
-        "house_no": house_no,
-        "units": units,
-        "solar": solar
-    })
-
-# Net usage
-for h in houses:
-    h["net"] = max(0, h["units"] - h["solar"])
-
-# Bill calculation
-def calculate_bill(units):
-    if units <= 100:
-        return units * 5
-    elif units <= 300:
-        return (100 * 5) + ((units - 100) * 7)
-    else:
-        return (100 * 5) + (200 * 7) + ((units - 300) * 10)
+houses = [
+    {"house": "H101", "units": 250, "solar": 50},
+    {"house": "H102", "units": 120, "solar": 150},
+    {"house": "H103", "units": 350, "solar": 100}
+]
 
 for h in houses:
-    h["bill"] = calculate_bill(h["net"])
+    h["net"] = h["units"] - h["solar"]
+    h["bill"] = h["net"] * 5 if h["net"] > 0 else h["net"] * 5
 
-# Green incentive
-print("\nGreen Incentive Houses:")
-for h in houses:
-    if h["solar"] >= h["units"]:
-        print(h["house_no"])
+green = [h["house"] for h in houses if h["solar"] > h["units"]]
+highest = max(houses, key=lambda x: x["units"])
 
-# Highest consumer
-highest = max(houses, key=lambda x: x["net"])
-print("\nHighest Consumer:", highest["house_no"])
+print("Green Incentive Houses:")
+for g in green:
+    print(g)
 
-# Summary
+print("\nHighest Consumer:", highest["house"])
+
 print("\nSummary Report:")
 for h in houses:
-    print(h["house_no"], "Net:", h["net"], "Bill:", h["bill"])
+    print(h["house"], "Net:", h["net"], "Bill:", h["bill"])
